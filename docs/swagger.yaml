@@ -1,0 +1,218 @@
+definitions:
+  pkg.Sub:
+    properties:
+      end_date:
+        type: string
+      id:
+        type: integer
+      price:
+        type: integer
+      service_name:
+        type: string
+      start_date:
+        type: string
+      user_id:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /subs:
+    get:
+      description: Returns all subscriptions in the system
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/pkg.Sub'
+            type: array
+        "502":
+          description: Database error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all subscriptions
+      tags:
+      - Subscriptions
+  /user/sub:
+    delete:
+      consumes:
+      - application/json
+      description: Removes subscription for user by service_name and user_id
+      parameters:
+      - description: Subscription delete data
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/pkg.Sub'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Subscription deleted
+          schema:
+            type: string
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "502":
+          description: Database error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete subscription
+      tags:
+      - Subscriptions
+    patch:
+      consumes:
+      - application/json
+      description: Updates subscription data by user_id + service_name
+      parameters:
+      - description: Subscription update data
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/pkg.Sub'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Subscription successfully updated
+          schema:
+            type: string
+        "400":
+          description: Invalid request body
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "502":
+          description: Database error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update subscription
+      tags:
+      - Subscriptions
+  /user/subs:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new subscription for a user
+      parameters:
+      - description: Subscription data
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/pkg.Sub'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: ID of created subscription
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Invalid request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal server error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create new subscription
+      tags:
+      - Subscriptions
+  /users/{user_id}/subs:
+    get:
+      description: Returns all subscriptions for a specific user by UUID
+      parameters:
+      - description: User UUID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/pkg.Sub'
+            type: array
+        "400":
+          description: Invalid user ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: No subscriptions found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "502":
+          description: Database error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get subscriptions of a specific user
+      tags:
+      - Subscriptions
+  /users/subs:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Calculates total cost for the selected period.
+        Optional filters: user_id, service_name.
+      parameters:
+      - description: Filtering options
+        in: body
+        name: filters
+        required: true
+        schema:
+          $ref: '#/definitions/pkg.Sub'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Total sum
+          schema:
+            type: integer
+        "400":
+          description: Bad request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "502":
+          description: Database error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Calculate total subscription cost
+      tags:
+      - Subscriptions
+swagger: "2.0"
