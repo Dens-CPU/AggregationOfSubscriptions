@@ -1,8 +1,8 @@
-### AggregationOfSubscriptions
+# AggregationOfSubscriptions
 
 AggregationOfSubscriptions - это приложение  для агрегации и управления данныых об онлайн-подписках. Приложение имеет полный CRUD, а также возможность подсчета стоимости подписок за определенный период.
 
-##### Локальный запуск
+### Локальный запуск
 Сначала требуется скачать файл из репзитория.
 ```shell
 git clone https://github.com/Dens-CPU/AggregationOfSubscriptions.git
@@ -40,7 +40,7 @@ http://localhost:8080/swagger/index.html
 ```
 Swagger позволяет просматривать все эндпоинты и тестировать их.
 
-##### Запуск с помощью Docker
+### Запуск с помощью Docker
 Для запуска сервиса в Docker-compose требуется установить docker.
 
 После скачивания, обновления зависимостей и редактирования файла `.env` требуется запустить контейнер
